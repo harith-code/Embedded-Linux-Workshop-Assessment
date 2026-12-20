@@ -1,5 +1,5 @@
 #!/bin/bash
-# force_change.sh - Task 4: force a password change at first login. Run with sudo.
+
 [[ $EUID -eq 0 ]] || { echo "Run as root: sudo $0" >&2; exit 1; }
 
 PREFIXES="dev test ops sup hr fin sales mkt des ana"

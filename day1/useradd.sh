@@ -1,12 +1,12 @@
 #!/bin/bash
-# create_dept_users.sh - create 10 departments x 10 users
+
 
 if [ "$EUID" -ne 0 ]; then
     echo "Please run as root (use sudo)."
     exit 1
 fi
 
-# group name -> username prefix
+
 declare -A depts=(
     [developers]=dev
     [testers]=test
@@ -23,11 +23,11 @@ declare -A depts=(
 for group in "${!depts[@]}"; do
     prefix="${depts[$group]}"
 
-    # create group if it doesn't exist
+    
     getent group "$group" &>/dev/null || groupadd "$group"
 
     for i in $(seq -w 1 10); do
-        username="${prefix}${i}"      # seq -w gives 01..10
+        username="${prefix}${i}"      
 
         if id "$username" &>/dev/null; then
             echo "$username already exists, skipping."

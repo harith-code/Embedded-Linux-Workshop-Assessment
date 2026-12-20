@@ -1,5 +1,5 @@
 #!/bin/bash
-# create_groups.sh - Task 1: create department groups. Run with sudo.
+
 [[ $EUID -eq 0 ]] || { echo "Run as root: sudo $0" >&2; exit 1; }
 
 GROUPS_LIST="developers testers devops support hr finance sales marketing designers analysts"
@@ -16,5 +16,5 @@ for g in $GROUPS_LIST; do
 done
 
 echo "Created: $created  Already existed: $existing  Failed: $failed"
-getent group $GROUPS_LIST      # verification
+getent group $GROUPS_LIST      
 [[ $failed -eq 0 ]]

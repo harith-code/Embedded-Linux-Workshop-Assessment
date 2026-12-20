@@ -1,5 +1,5 @@
 #!/bin/bash
-# show_tree_info.sh - Day 2, Task 3: display package information for 'tree'.
+
 PKG=tree
 
 # confirm the package is installed first

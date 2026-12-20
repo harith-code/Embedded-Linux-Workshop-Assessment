@@ -1,5 +1,5 @@
 #!/bin/bash
-# optimize_services.sh - Day 3, Task 4: review cups, cron and atd.
+
 SUDO=""; [[ $EUID -ne 0 ]] && SUDO=sudo
 
 installed() { systemctl list-unit-files "$1" --no-legend 2>/dev/null | grep -q .; }

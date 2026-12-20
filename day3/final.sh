@@ -1,6 +1,5 @@
 #!/bin/bash
-# service_report.sh - Day 3: run service checks and save the output.
-# Run as a NORMAL user (it uses sudo only where needed).
+
 [[ $EUID -ne 0 ]] || { echo "Run as a normal user (not sudo): user services belong to your own session." >&2; exit 1; }
 
 OUT="day3_report_$(date +%Y%m%d_%H%M%S).txt"

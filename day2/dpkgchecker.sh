@@ -1,5 +1,5 @@
 #!/bin/bash
-# list_tree_files.sh - Day 2, Task 5: list package contents with dpkg -L.
+
 PKG=tree
 
 if [[ $(dpkg-query -W -f='${Status}' "$PKG" 2>/dev/null) != "install ok installed" ]]; then

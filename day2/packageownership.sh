@@ -1,5 +1,5 @@
 #!/bin/bash
-# owner_tree.sh - Day 2, Task 6: package ownership of /usr/bin/tree using dpkg -S.
+
 FILE=/usr/bin/tree
 
 echo "===== Verify the executable exists ====="

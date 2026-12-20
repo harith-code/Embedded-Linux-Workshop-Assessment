@@ -1,6 +1,5 @@
 #!/bin/bash
-# disable_services.sh - Day 3, Task 2: disable unnecessary system services.
-# Usage: ./disable_services.sh [unit ...]   (default: a list of common optional services)
+
 SUDO=""; [[ $EUID -ne 0 ]] && SUDO=sudo
 
 # Never touch these (needed for login, networking and logging)

@@ -1,5 +1,5 @@
 #!/bin/bash
-# check_tree.sh - Day 2, Task 1: check whether 'tree' is installed.
+
 PKG=tree
 
 if [[ $(dpkg-query -W -f='${Status}' "$PKG" 2>/dev/null) == "install ok installed" ]]; then

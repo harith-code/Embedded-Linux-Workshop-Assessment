@@ -1,10 +1,10 @@
 #!/bin/bash
-# listening_services.sh - Day 3, Task 3: identify services accepting network connections (ss).
+
 SUDO=""; [[ $EUID -ne 0 ]] && SUDO=sudo
 command -v ss >/dev/null || { echo "ss not found (install iproute2)" >&2; exit 1; }
 CSV=listening_services.csv
 
-classify() {   # $1 = process name
+classify() {   
     case $1 in
         sshd)                                   echo "Required if remote login is used" ;;
         systemd-resolve*)                       echo "Required (local DNS resolver)" ;;

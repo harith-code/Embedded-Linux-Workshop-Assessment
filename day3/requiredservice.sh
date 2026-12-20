@@ -1,6 +1,5 @@
 #!/bin/bash
-# user_services.sh - Day 3, Task 1: enable and start user-level services.
-# Run as a NORMAL user (no sudo).  Usage: ./user_services.sh [service ...]
+
 [[ $EUID -ne 0 ]] || { echo "Run as a normal user, not root or sudo." >&2; exit 1; }
 
 if ! systemctl --user list-unit-files >/dev/null 2>&1; then
@@ -8,7 +7,7 @@ if ! systemctl --user list-unit-files >/dev/null 2>&1; then
     exit 1
 fi
 
-# Required services: edit this list, or pass names as arguments
+
 REQUIRED=("$@")
 [[ ${#REQUIRED[@]} -gt 0 ]] || REQUIRED=(pipewire.service pipewire-pulse.service wireplumber.service)
 
@@ -23,7 +22,7 @@ for svc in "${REQUIRED[@]}"; do
     if ! systemctl --user list-unit-files "$svc" --no-legend 2>/dev/null | grep -q .; then
         echo "Not available on this system: skipped"; result[$svc]="NOT FOUND"; continue
     fi
-    systemctl --user enable "$svc" 2>&1 | tail -2     # static units cannot be enabled; they start via dependencies
+    systemctl --user enable "$svc" 2>&1 | tail -2     
     systemctl --user start "$svc" || echo "Could not start $svc" >&2
 done
 

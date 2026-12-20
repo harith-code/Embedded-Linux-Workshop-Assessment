@@ -1,5 +1,5 @@
 #!/bin/bash
-# install_tree.sh - Day 2, Task 2: ask for confirmation, install, verify.
+
 PKG=tree
 SUDO=""; [[ $EUID -ne 0 ]] && SUDO=sudo
 

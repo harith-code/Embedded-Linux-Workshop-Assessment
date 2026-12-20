@@ -1,5 +1,5 @@
 #!/bin/bash
-# verify_report.sh - verify the onboarding setup and write a report. Run with sudo.
+
 [[ $EUID -eq 0 ]] || { echo "Run as root: sudo $0" >&2; exit 1; }
 
 REPORT=/root/verification_report.txt

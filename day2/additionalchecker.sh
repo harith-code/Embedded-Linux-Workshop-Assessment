@@ -1,5 +1,5 @@
 #!/bin/bash
-# tree_operations.sh - Day 2, Task 7: additional package management operations.
+
 PKG=tree
 BIN=/usr/bin/tree
 SUDO=""; [[ $EUID -ne 0 ]] && SUDO=sudo
